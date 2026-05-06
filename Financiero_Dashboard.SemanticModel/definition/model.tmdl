@@ -1,0 +1,43 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Dimension
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Hechos
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Parámetros
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimCentro","DimCliente","DimCuenta","DimEscenario","DimProducto","FactFinanciero","añoInicio","añoFinal","Pais","Festivos","anioInicio","anioFinal","Calendario","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimCentro
+ref table DimCliente
+ref table DateTableTemplate_53294c70-d08f-4312-a404-b144331b694f
+ref table LocalDateTable_ff3ce7e3-bd48-4d36-a208-50ff9dc38b66
+ref table DimCuenta
+ref table DimEscenario
+ref table LocalDateTable_3ae26199-aed0-4781-9b4a-9f8532716032
+ref table DimProducto
+ref table LocalDateTable_5c3bc4a4-b156-48b9-85a4-f2b33cf032c1
+ref table FactFinanciero
+ref table Calendario
+ref table LocalDateTable_640ac57c-5101-41e3-8820-39de64e05a0d
+ref table Medidas
+
+ref cultureInfo en-US
+

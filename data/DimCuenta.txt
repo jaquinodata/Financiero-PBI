@@ -1,0 +1,7 @@
+id_cuenta,codigo_cuenta,nombre_cuenta,tipo,naturaleza,nivel_pyg_1,nivel_pyg_2,nivel_pyg_3,nivel_pyg_4,nivel_pyg_orden,categoria_pyg,signo_pyg,es_pyg,es_balance,es_flujo_caja,es_consolidada,activo
+4001,4.1.01.001,Ventas nacionales,Ingreso,Crédito,Ingresos operacionales,Ventas de productos,Ventas línea industrial,Ventas nacionales contado,10,REVENUE,1,1,0,1,1,1
+4002,4.1.01.002,Ventas internacionales,Ingreso,Crédito,Ingresos operacionales,Ventas de productos,Ventas línea industrial,Ventas internacionales contado,15,REVENUE,1,1,0,1,1,1
+5001,5.1.01,COGS productos, Gasto,Débito,Costos operacionales,Costo de ventas,COGS directo,COGS manufactura,20,COGS,-1,1,0,1,1,1
+6001,6.1.01,Gastos administrativos, Gasto,Débito,Gastos operacionales,Gastos Admin,Gastos generales,Administración,30,SGA,-1,1,0,1,1,1
+11001,1.1.01,Caja y bancos,Activo,Débito,Balance,Activo corriente,Efectivo,Caja general,1,CASH,1,0,1,1,1,1
+21001,2.1.01,Cuentas por pagar,Pasivo,Crédito,Balance,Pasivo corriente,Obligaciones,Proveedores,2,AP,-1,0,1,1,1,1

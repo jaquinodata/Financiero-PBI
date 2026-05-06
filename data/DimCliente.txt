@@ -1,0 +1,4 @@
+id_cliente,codigo_cliente,nit_nif,nombre_cliente,nombre_corto,sector,subsector,segmento,ciudad,region,pais,ejecutivo_cuenta,condicion_pago,limite_credito,calificacion_riesgo,fecha_primera_venta,activo
+2041,CLI-2041,9001234567,Industrias Metálicas del Norte S.A.,Ind. Metálicas Norte,Manufactura,Metalmecánica,Enterprise,Barranquilla,Caribe,COL,Andrés Martínez,60 días,200000000,AAA,2018-06-15,1
+2045,CLI-2045,9019876543,Constructora Andes S.A.S.,Constru Andes,Construcción,Edificación,Large Corporate,Bogotá,Andina,COL,Laura Gómez,30 días,350000000,AA,2020-02-10,1
+2048,CLI-2048,800123456,Distribuidora Eléctrica Ltda.,Dist. Eléctrica,Retail,Insumos industriales,Mid-market,Medellín,Antioquia,COL,Carlos Rueda,Contado,80000000,A,2019-11-20,1

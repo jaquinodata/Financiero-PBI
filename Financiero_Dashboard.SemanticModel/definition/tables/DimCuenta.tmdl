@@ -1,0 +1,161 @@
+table DimCuenta
+	lineageTag: d0902edc-79b6-4897-b422-34f2aaa347ba
+
+	column id_cuenta
+		dataType: int64
+		formatString: 0
+		lineageTag: 39612f44-a97b-480f-9ccd-6fd79bf03891
+		summarizeBy: none
+		sourceColumn: id_cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_cuenta
+		dataType: int64
+		formatString: 0
+		lineageTag: f74ea782-2489-474f-9859-8fab109ff9b9
+		summarizeBy: none
+		sourceColumn: codigo_cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_cuenta
+		dataType: string
+		lineageTag: 72406a3b-858e-4de5-851b-6b671c0e7d94
+		summarizeBy: none
+		sourceColumn: nombre_cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: c7bd4c90-ef95-4bd6-ab9c-ad647b19e632
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column naturaleza
+		dataType: string
+		lineageTag: a4534a79-17f4-41b0-9ae9-a6b119a7a784
+		summarizeBy: none
+		sourceColumn: naturaleza
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_pyg_1
+		dataType: string
+		lineageTag: 5384de05-01c5-4b83-a00b-5d3999e8c031
+		summarizeBy: none
+		sourceColumn: nivel_pyg_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_pyg_2
+		dataType: string
+		lineageTag: 876bba0c-bb05-4f45-8b6c-068eb86bfe75
+		summarizeBy: none
+		sourceColumn: nivel_pyg_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_pyg_3
+		dataType: string
+		lineageTag: 40244ed6-f73c-4340-a3f8-3350f994a616
+		summarizeBy: none
+		sourceColumn: nivel_pyg_3
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_pyg_4
+		dataType: string
+		lineageTag: 25a9ad8e-8216-4d97-be98-5a71eacdd0be
+		summarizeBy: none
+		sourceColumn: nivel_pyg_4
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_pyg_orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 2268a61d-790f-41b9-a4fb-da89e2654634
+		summarizeBy: none
+		sourceColumn: nivel_pyg_orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_pyg
+		dataType: string
+		lineageTag: d57d5991-fb31-43b7-97a2-4a8b78c711b3
+		summarizeBy: none
+		sourceColumn: categoria_pyg
+
+		annotation SummarizationSetBy = Automatic
+
+	column signo_pyg
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ae903fd-1acb-4057-9ed9-069d27fcbd77
+		summarizeBy: none
+		sourceColumn: signo_pyg
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_pyg
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c35a9a3-ece5-4d19-b8ea-6373cd2ee9da
+		summarizeBy: none
+		sourceColumn: es_pyg
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_balance
+		dataType: int64
+		formatString: 0
+		lineageTag: b4c2dca0-c0fc-4313-b4a2-5fd4c2616969
+		summarizeBy: none
+		sourceColumn: es_balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_flujo_caja
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bbe798a-ac48-4aab-8bb2-f685b127b800
+		summarizeBy: none
+		sourceColumn: es_flujo_caja
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_consolidada
+		dataType: int64
+		formatString: 0
+		lineageTag: a199f149-89e5-4d8e-a4f6-31a78e437a97
+		summarizeBy: none
+		sourceColumn: es_consolidada
+
+		annotation SummarizationSetBy = Automatic
+
+	column activo
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f94d473-82c6-4fda-ad90-91cdcdcff00f
+		summarizeBy: none
+		sourceColumn: activo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCuenta = m
+		mode: import
+		queryGroup: Dimension
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\jorge\OneDrive\Escritorio\Dashboad Financiero\DimCuenta.txt"),[Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"id_cuenta", Int64.Type}, {"codigo_cuenta", Int64.Type}, {"nombre_cuenta", type text}, {"tipo", type text}, {"naturaleza", type text}, {"nivel_pyg_1", type text}, {"nivel_pyg_2", type text}, {"nivel_pyg_3", type text}, {"nivel_pyg_4", type text}, {"nivel_pyg_orden", Int64.Type}, {"categoria_pyg", type text}, {"signo_pyg", Int64.Type}, {"es_pyg", Int64.Type}, {"es_balance", Int64.Type}, {"es_flujo_caja", Int64.Type}, {"es_consolidada", Int64.Type}, {"activo", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 588,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 62,
+            "y": 369
+          },
+          "nodeIndex": "DimCentro",
+          "nodeLineageTag": "8ce822be-0ed3-4e0f-a90e-af2532f237eb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 0
+          },
+          "nodeIndex": "DimCliente",
+          "nodeLineageTag": "ec8c04c6-f9a8-4b73-907b-67a211dfaca0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 0
+          },
+          "nodeIndex": "DimCuenta",
+          "nodeLineageTag": "d0902edc-79b6-4897-b422-34f2aaa347ba",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 658,
+            "y": 620
+          },
+          "nodeIndex": "DimEscenario",
+          "nodeLineageTag": "a2280be2-9da7-4ea2-86dd-428560d4185c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 294,
+            "y": 721
+          },
+          "nodeIndex": "DimProducto",
+          "nodeLineageTag": "ec3b3c1b-e9e4-41f0-aec1-490177a8df23",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 438,
+            "y": 339
+          },
+          "nodeIndex": "FactFinanciero",
+          "nodeLineageTag": "5f00f365-3cda-40c5-b075-192ad2739621",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 880,
+            "y": 422.5
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "bfa8a3c1-897d-43d5-a04e-f1583cbf976c",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1102,
+            "y": 0
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "5e1e5441-e1b5-4a86-a782-af00bd7c9e2e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

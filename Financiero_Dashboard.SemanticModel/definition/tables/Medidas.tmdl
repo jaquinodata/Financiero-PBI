@@ -1,0 +1,355 @@
+table Medidas
+	lineageTag: 5e1e5441-e1b5-4a86-a782-af00bd7c9e2e
+
+	measure 'Ingresos Totales' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[tipo] = "Ingreso",
+			    DimEscenario[codigo] = "REAL"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: cda11188-de7b-483a-976b-9a42b812c27c
+
+	measure COGS =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "COGS"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: c11790d1-0e70-4ab0-bc11-465ff36526d1
+
+	measure OpEx =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "OpEx"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: 547ef361-6542-4116-89a8-9584ee534207
+
+	measure SGA =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "SGA"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: 700ead95-4407-4cfa-8a0f-42c76bc4b015
+
+	measure D&A =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] IN {"Depreciacion", "Amortizacion"}
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: d831c657-14d2-48a5-af19-120d326fd165
+
+	measure 'Impuesto de Renta' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "Impuestos"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: b359a846-b711-42b3-8881-3faeaf1f30c8
+
+	measure CapEx =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "CapEx"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: d0147fc2-89c1-45c1-a60e-be62c94d523b
+
+	measure 'Activo Corriente' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "ActivoCorriente"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: d2f14a9a-3907-4973-aeb5-21e3a249132b
+
+	measure 'Pasivo Corriente' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "PasivoCorriente"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: bb27c9cd-9bbb-420b-a591-57ba785d8853
+
+	measure Inventario =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "Inventario"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: 0d410c8f-d210-4eee-87ba-ef3528692040
+
+	measure 'Cuentas por Cobrar' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "CxC"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: b224d09e-d33e-43fb-b4d6-2a38043f18fd
+
+	measure 'Cuentas por Pagar' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "CxP"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: f9293f06-16b2-4e0c-ac16-b4f075005bd7
+
+	measure 'Saldo Caja' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "Caja"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: 6f11106f-8274-45cd-a40a-49a1cedad76a
+
+	measure 'Deuda Financiera' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[tipo] = "DeudaFinanciera"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: 03f91394-4338-48bd-bc86-389895f9f15b
+
+	measure 'Activos Totales' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[tipo] = "Activo"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: a12bf73f-3502-408e-a597-479c481b2104
+
+	measure Patrimonio =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[tipo] = "Patrimonio"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: 5df478dc-4c85-43fe-8f4b-60adc947610c
+
+	measure 'Utilidad Bruta' = [Ingresos Totales] - [COGS]
+		formatString: 0
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: a6098551-d596-4f9f-92ad-e13c3f601c10
+
+	measure 'Margen Bruto %' =
+			
+			DIVIDE([Utilidad Bruta], [Ingresos Totales], 0) * 100
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: 6e5a96db-13e4-45dd-8d17-ebe53ff7b6a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure EBIT = [Utilidad Bruta] - [SGA] - [OpEx]
+		formatString: 0
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: 962e0859-e88e-430f-9ebb-80ce822f8c0e
+
+	measure EBITDA = [EBIT] + [D&A]
+		formatString: 0
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: 713e46d5-ff0d-4e9e-843f-aed69cba471d
+
+	measure 'Margen EBITDA %' =
+			
+			DIVIDE([EBITDA], [Ingresos Totales], 0) * 100
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: d2673642-e1e9-453c-a69b-ab6d72a85020
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margen Operativo %' =
+			
+			DIVIDE([EBIT], [Ingresos Totales], 0) * 100
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: dc62fc01-6fd6-48ee-8a7e-f8aac015e0ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure EBT = [EBIT] - [Gastos Financieros]
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: cee27a66-cf9d-4b4f-b275-ae7aab378464
+
+	measure 'Utilidad Neta' = [EBT] - [Impuesto de Renta]
+		formatString: 0
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: 1658d0ea-c8f5-43d3-8a69-d0836f1af657
+
+	measure 'Gastos Financieros' =
+			
+			CALCULATE(
+			    SUM(FactFinanciero[monto_real]),
+			    DimCuenta[categoria_pyg] = "GastosFinancieros"
+			)
+		formatString: 0
+		displayFolder: 1.- Medidas Base
+		lineageTag: 084cd55b-78ab-4ff6-9a8c-c5b8d5c5bc02
+
+	measure 'Margen Neto %' =
+			
+			DIVIDE([Utilidad Neta], [Ingresos Totales], 0) * 100
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: c73933eb-c5fb-4c67-8618-dc8deee893c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ROE %' = DIVIDE([Utilidad Neta], [Patrimonio], 0) * 100
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: 44baf3d8-b90b-4c03-833a-675e5b5806d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ROA %' = DIVIDE([Utilidad Neta], [Activos Totales], 0) * 100
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: d4562093-f934-4df7-a0b3-d7c5c8906185
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ROCE %' =
+			
+			VAR capital_empleado = [Activos Totales] - [Pasivo Corriente]
+			RETURN
+			DIVIDE([EBIT], capital_empleado, 0) * 100
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: 288b5cc1-409b-45c9-8ced-c1e5c65234e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure FCF =
+			
+			VAR ctno = [Cuentas por Cobrar] + [Inventario] - [Cuentas por Pagar]
+			RETURN
+			[EBITDA] - [CapEx] - ctno
+		formatString: 0
+		displayFolder: 2.-  P&L y Rentabilidad
+		lineageTag: 7ef0824b-55fd-4c2f-9cc8-87f135f0ce50
+
+	measure 'Ingresos PYTD' =
+			
+			CALCULATE([Ingresos Totales], SAMEPERIODLASTYEAR(Calendario[Date]))
+		formatString: 0
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: d0bb5cc1-be46-417c-84b6-1ad33cc00d1a
+
+	measure 'YoY Ingresos $' = [Ingresos Totales] - [Ingresos PYTD]
+		formatString: 0
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: 112614fb-f818-4d6b-b0b6-253b119c5658
+
+	measure 'YoY Ingresos %' =
+			
+			DIVIDE([Ingresos Totales] - [Ingresos PYTD], [Ingresos PYTD], 0) * 100
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: d2e3f946-59d4-495e-b111-11224c50098c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY EBITDA %' =
+			
+			VAR ant = CALCULATE([EBITDA], SAMEPERIODLASTYEAR(Calendario[Date]))
+			RETURN DIVIDE([EBITDA] - ant, ant, 0) * 100
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: 61c75a96-d81d-4743-be32-acfff6357000
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MoM Ingresos %' =
+			
+			VAR ant = CALCULATE([Ingresos Totales], DATEADD(Calendario[Date], -1, MONTH))
+			RETURN DIVIDE([Ingresos Totales] - ant, ant, 0) * 100
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: 11977818-9b18-4338-9b20-4fa4f683c057
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ingresos YTD' = TOTALYTD([Ingresos Totales], Calendario[Date])
+		formatString: 0
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: f3c87daa-b81f-4dda-b6b1-65980d0977dc
+
+	measure 'EBITDA YTD' = TOTALYTD([EBITDA], Calendario[Date])
+		formatString: 0
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: 1b08da68-6e9b-4e43-b31b-0f62aea1a8d6
+
+	measure 'Ingresos QTD' = TOTALQTD([Ingresos Totales], Calendario[Date])
+		formatString: 0
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: d2609d26-d5a1-42d2-b012-353b827cbe92
+
+	measure 'Ingresos L12M' =
+			
+			CALCULATE(
+			    [Ingresos Totales],
+			    DATESINPERIOD(Calendario[Date], LASTDATE(Calendario[Date]), -12, MONTH)
+			)
+		formatString: 0
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: 46f46df4-ff03-44d2-ae3f-a9606a418329
+
+	measure 'CAGR 3Y Ingresos' =
+			
+			VAR fin = [Ingresos Totales]
+			VAR ini = CALCULATE([Ingresos Totales], DATEADD(Calendario[Date], -3, YEAR))
+			RETURN (DIVIDE(fin, ini, 1) ^ (1/3)) - 1
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: b332ccf1-b3a1-42e8-93ca-8a82419258a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Indice Estacionalidad' =
+			
+			VAR prom = AVERAGEX(VALUES(Calendario[Date]), CALCULATE([Ingresos Totales]))
+			RETURN DIVIDE([Ingresos Totales], prom, 1)
+		displayFolder: 3.- Inteligencia de tiempo
+		lineageTag: c914fd63-63b4-4740-b842-d9d0ca64ebf6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

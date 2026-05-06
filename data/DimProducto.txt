@@ -1,0 +1,4 @@
+id_producto,codigo_sku,nombre_producto,descripcion,categoria,subcategoria,linea,marca,canal,tipo_producto,unidad_medida,precio_lista,costo_estandar,margen_objetivo,familia_producto,activo,fecha_lanzamiento
+442,SKU-442-PRE,Solución Premium Industrial,Sistema de control automático avanzado,Automatización,Control de procesos,Línea Industrial,ProControl,Directo,Bien,Und,12500000,7200000,42.40,Automatización avanzada,1,2022-03-01
+443,SKU-443-STD,Solución Estándar Industrial,Controlador básico para industria ligera,Automatización,Control básico,Línea Industrial,ProControl,Distribuidor,Bien,Und,7500000,4500000,40.00,Automatización estándar,1,2021-08-15
+444,SKU-444-CLOUD,Cloud Control Pro,Plataforma de monitoreo en la nube,Software,SaaS,Línea Digital,ProCloud,E-commerce,Suscripción,Mes,1450000,320000,77.93,Software industrial,1,2023-01-10

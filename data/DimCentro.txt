@@ -1,0 +1,5 @@
+id_centro,codigo_centro,nombre_centro,tipo_centro,gerencia,division,unidad_negocio,region,ciudad,pais,responsable,centro_padre_id,nivel_jerarquia,presupuesto_anual,activo
+110,CC-110,Ventas Bogotá Norte,Comercial,Gerencia Comercial,División Andina,B2B Industrial,Cundinamarca,Bogotá,COL,María C. Herrera,100,2,800000000,1
+120,CC-120,Ventas Costa,Comercial,Gerencia Comercial,División Caribe,B2B Industrial,Caribe,Barranquilla,COL,Carlos Jiménez,100,2,550000000,1
+130,CC-130,Producción Medellín,Productivo,Gerencia Operaciones,División Industrial,B2B Industrial,Antioquia,Medellín,COL,Luisa Ramírez,100,2,1200000000,1
+200,CC-200,Administración Central,Admin,Gerencia Administrativa,Corporativo,Soporte Global,Distrito,Bogotá,COL,Ana Torres,200,1,950000000,1

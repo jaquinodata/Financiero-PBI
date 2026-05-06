@@ -1,0 +1,114 @@
+expression añoInicio = "Consulta1" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: a5c78772-1384-4ccf-a9b3-9013e46a5ba5
+	queryGroup: Parámetros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
+expression añoFinal = 2026 meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 24537001-e1e2-4cf2-b8dd-9f924eb57cf6
+	queryGroup: Parámetros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Number
+
+expression Pais = "brasil" meta [IsParameterQuery=true, List={"alemania", "argentina", "belgica", "bolivia", "brasil", "canada", "chile", "colombia", "costa-rica", "cuba", "dinamarca", "ecuador", "el-salvador", "espana", "estados-unidos", "finlandia", "francia", "guatemala", "honduras", "irlanda", "islandia", "italia", "madagascar", "mexico", "nicaragua", "noruega", "paises-bajos", "panama", "paraguay", "peru", "portugal", "reino-unido", "republica-democratica-del-congo", "republica-dominicana", "rusia", "sudafrica", "suecia", "uruguay", "venezuela"}, DefaultValue=..., Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 390205ac-b86c-4e09-9af3-2acdf3e7a083
+	queryGroup: Parámetros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
+expression Festivos = ```
+		let
+		    Origen = 
+		        let
+		            ListaAños = {anioInicio..añoFinal},
+		            TablasPorAño = List.Transform(ListaAños, each 
+		                let
+		                    año = _,
+		                    url = "https://www.cuandoenelmundo.com/calendario/" & Pais & "/" & Text.From(año),
+		                    contenido = Text.FromBinary(Web.Contents(url)),
+		                    
+		                    // Dividir por festivo
+		                    partes = Text.Split(contenido, "class='hol-red holiday'>"),
+		                    
+		                    // Para cada festivo, tomamos también el fragmento ANTES para sacar el mes
+		                    indices = {0..List.Count(partes)-2},
+		                    
+		                    festivos = List.Transform(indices, each
+		                        let
+		                            i = _,
+		                            fragmento = partes{i+1},
+		                            
+		                            // Día
+		                            despuesDeA = Text.AfterDelimiter(fragmento, ">"),
+		                            dia = Text.BeforeDelimiter(despuesDeA, "<"),
+		                            
+		                            // Festividad
+		                            despuesDeTitle = Text.AfterDelimiter(fragmento, "title="""),
+		                            festividad = Text.BeforeDelimiter(despuesDeTitle, """"),
+		                            
+		                            // Mes: buscar en todo el texto hasta este festivo
+		                            textoHastaAqui = Text.Combine(List.FirstN(partes, i+1), "class='hol-red holiday'>"),
+		                            ultimoMes = Text.AfterDelimiter(textoHastaAqui, "href='" & Text.From(año) & "/", {0, RelativePosition.FromEnd}),
+		                            mes = Text.BeforeDelimiter(ultimoMes, "'"),
+		                            
+		                            // Mapa de meses español -> número
+		                            mesesMap = [enero=1, febrero=2, marzo=3, abril=4, mayo=5, junio=6,
+		                                        julio=7, agosto=8, septiembre=9, octubre=10, noviembre=11, diciembre=12],
+		                            mesNum = Record.Field(mesesMap, mes),
+		                            
+		                            // Fecha completa
+		                            fecha = #date(año, mesNum, Number.FromText(dia))
+		                        in
+		                        [Fecha = fecha, Festividad = festividad, Pais = Pais]
+		                    ),
+		                    
+		                    tabla = if List.Count(festivos) > 0 
+		                            then Table.FromRecords(festivos)
+		                            else #table({"Fecha", "Festividad", "Pais"}, {})
+		                in
+		                    tabla
+		            ),
+		            combinar = Table.Combine(TablasPorAño)
+		        in
+		            combinar,
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Fecha", type date}}),
+		    #"Filas ordenadas" = Table.Sort(#"Tipo cambiado",{{"Fecha", Order.Ascending}})
+		in
+		    #"Filas ordenadas"
+		```
+	lineageTag: c155c756-2bad-4780-8f9f-532038366770
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression anioInicio =
+		let
+		    Origen = Date.Year(List.Min(FactFinanciero[fecha]))
+		in
+		    Origen
+	lineageTag: ab912437-ab70-4893-bf2d-b031b01af5f6
+	queryGroup: Parámetros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Number
+
+expression anioFinal =
+		let
+		    Origen = Date.Year(List.Max(FactFinanciero[fecha]))
+		in
+		    Origen
+	lineageTag: 6fd3e4f4-8533-431a-bebc-2fcc80d1422d
+	queryGroup: Parámetros
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Number
+

@@ -1,0 +1,149 @@
+table DimEscenario
+	lineageTag: a2280be2-9da7-4ea2-86dd-428560d4185c
+
+	column id_escenario
+		dataType: int64
+		formatString: 0
+		lineageTag: a854a923-09e8-41be-87b9-84a529870140
+		summarizeBy: none
+		sourceColumn: id_escenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo
+		dataType: string
+		lineageTag: b78beb0e-df3f-4efb-b343-a49238293c0f
+		summarizeBy: none
+		sourceColumn: codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: f73ed156-fcc2-4008-8d97-e3749ffb10c9
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 9ede3909-6e05-413c-b533-d9bdb459d905
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column descripcion
+		dataType: string
+		lineageTag: 067b8b92-3ed3-4bfd-a43f-ef4db1e3dc5e
+		summarizeBy: none
+		sourceColumn: descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio_aplicacion
+		dataType: int64
+		formatString: 0
+		lineageTag: bf10b421-4558-4be5-8ee2-cb16c0512b23
+		summarizeBy: sum
+		sourceColumn: anio_aplicacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_inicio
+		dataType: int64
+		formatString: 0
+		lineageTag: 63e2c7a9-cbbd-475e-99c8-88ee080eb589
+		summarizeBy: sum
+		sourceColumn: mes_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_fin
+		dataType: int64
+		formatString: 0
+		lineageTag: 673371f7-dbdb-4234-a37b-ab0806833517
+		summarizeBy: sum
+		sourceColumn: mes_fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column version
+		dataType: string
+		lineageTag: 3bcc5cac-a9dd-45f1-b9a4-1bde431bdf7b
+		summarizeBy: none
+		sourceColumn: version
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_aprobado
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d3266ef-9d92-464e-bbed-38bcc8a0b052
+		summarizeBy: sum
+		sourceColumn: es_aprobado
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_base
+		dataType: int64
+		formatString: 0
+		lineageTag: fc2db484-5ff3-42ef-a8e9-44ed2e0c686d
+		summarizeBy: sum
+		sourceColumn: es_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden_visualizacion
+		dataType: int64
+		formatString: 0
+		lineageTag: d596c332-d23d-42e2-beb6-b1038446f94a
+		summarizeBy: sum
+		sourceColumn: orden_visualizacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column color_hex
+		dataType: string
+		lineageTag: 301c5628-dc5f-43e7-9146-d0de1a176466
+		summarizeBy: none
+		sourceColumn: color_hex
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsable_carga
+		dataType: string
+		lineageTag: a99329a1-3fc7-4776-97b3-3b585d25279c
+		summarizeBy: none
+		sourceColumn: responsable_carga
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_carga
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3be38f7b-183c-4f02-82c9-70bd2f198777
+		summarizeBy: none
+		sourceColumn: fecha_carga
+
+		variation Variación
+			isDefault
+			relationship: bef68540-faeb-4df5-9e19-3085ac1eb064
+			defaultHierarchy: LocalDateTable_3ae26199-aed0-4781-9b4a-9f8532716032.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEscenario = m
+		mode: import
+		queryGroup: Dimension
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\jorge\OneDrive\Escritorio\Dashboad Financiero\DimEscenario.txt"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"id_escenario", Int64.Type}, {"codigo", type text}, {"nombre", type text}, {"tipo", type text}, {"descripcion", type text}, {"anio_aplicacion", Int64.Type}, {"mes_inicio", Int64.Type}, {"mes_fin", Int64.Type}, {"version", type text}, {"es_aprobado", Int64.Type}, {"es_base", Int64.Type}, {"orden_visualizacion", Int64.Type}, {"color_hex", type text}, {"responsable_carga", type text}, {"fecha_carga", type datetime}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

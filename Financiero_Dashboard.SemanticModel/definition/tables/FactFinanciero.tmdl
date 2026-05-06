@@ -1,0 +1,181 @@
+table FactFinanciero
+	lineageTag: 5f00f365-3cda-40c5-b075-192ad2739621
+
+	column id_hecho
+		dataType: string
+		lineageTag: 21a8032a-34a4-4caa-8d4a-b9da48fef8f3
+		summarizeBy: none
+		sourceColumn: id_hecho
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cuenta
+		dataType: string
+		lineageTag: 8299f529-b712-4795-bcd7-49eb48e65ef0
+		summarizeBy: none
+		sourceColumn: id_cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_centro
+		dataType: string
+		lineageTag: 557a17a8-131d-403c-9c31-5eda14008bb1
+		summarizeBy: none
+		sourceColumn: id_centro
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_producto
+		dataType: string
+		lineageTag: 10e89606-fd09-4d10-b983-ee64e11132a0
+		summarizeBy: none
+		sourceColumn: id_producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_escenario
+		dataType: string
+		lineageTag: b850a072-cabe-43c4-8007-2266988f7c27
+		summarizeBy: none
+		sourceColumn: id_escenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cliente
+		dataType: string
+		lineageTag: a7c446d9-a93b-4f9c-a97b-f1a08359f56d
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto_real
+		dataType: string
+		lineageTag: 4f384d3a-017a-48c0-9326-24e8d676df3a
+		summarizeBy: none
+		sourceColumn: monto_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto_presupuesto
+		dataType: string
+		lineageTag: d6ff298f-b324-4003-8187-8ea118060425
+		summarizeBy: none
+		sourceColumn: monto_presupuesto
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto_forecast
+		dataType: string
+		lineageTag: 2a625fc7-417e-48d2-85aa-dbfd43209709
+		summarizeBy: none
+		sourceColumn: monto_forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad
+		dataType: string
+		lineageTag: 97043ae3-bbaa-4fc5-aa0e-12aa221b1928
+		summarizeBy: none
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_movimiento
+		dataType: string
+		lineageTag: d224bb55-e9a3-496a-98c6-4abcf8e79bdd
+		summarizeBy: none
+		sourceColumn: tipo_movimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column moneda
+		dataType: string
+		lineageTag: 6b595b04-3391-4b70-800b-422cbd6def3a
+		summarizeBy: none
+		sourceColumn: moneda
+
+		annotation SummarizationSetBy = Automatic
+
+	column tasa_cambio
+		dataType: string
+		lineageTag: a76b568b-c610-4e40-b25a-7a58d48157ff
+		summarizeBy: none
+		sourceColumn: tasa_cambio
+
+		annotation SummarizationSetBy = Automatic
+
+	column monto_usd
+		dataType: string
+		lineageTag: 8923428e-254a-4461-a11e-7cbf7057e2ab
+		summarizeBy: none
+		sourceColumn: monto_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column version
+		dataType: string
+		lineageTag: 147913df-2b8e-4a22-a1eb-155f3d81e437
+		summarizeBy: none
+		sourceColumn: version
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuente
+		dataType: string
+		lineageTag: 82e88fca-0eff-45c2-90b6-665cd8e56a84
+		summarizeBy: none
+		sourceColumn: fuente
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero_documento
+		dataType: string
+		lineageTag: 90b87e62-84e8-4ea5-ae53-4dd6c84f108e
+		summarizeBy: none
+		sourceColumn: numero_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_carga
+		dataType: string
+		lineageTag: 0cd1bdd1-2f9e-4d5d-88bf-7b76f9b5724d
+		summarizeBy: none
+		sourceColumn: fecha_carga
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_consolidado
+		dataType: string
+		lineageTag: d39de408-c475-46a2-aab5-7e3e2f62ceea
+		summarizeBy: none
+		sourceColumn: es_consolidado
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a233641d-1eae-4684-8d91-f9c5af993b8c
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactFinanciero = m
+		mode: import
+		queryGroup: Hechos
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\jorge\OneDrive\Escritorio\Dashboad Financiero\FactFinanciero.txt"),[Delimiter=",", Columns=20, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"fecha", type date}})
+				in
+				    #"Tipo cambiado1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

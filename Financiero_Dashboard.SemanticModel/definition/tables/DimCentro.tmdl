@@ -1,0 +1,143 @@
+table DimCentro
+	lineageTag: 8ce822be-0ed3-4e0f-a90e-af2532f237eb
+
+	column id_centro
+		dataType: int64
+		formatString: 0
+		lineageTag: d24f24d8-c420-458b-befa-ef3c9c49eec3
+		summarizeBy: none
+		sourceColumn: id_centro
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_centro
+		dataType: string
+		lineageTag: dcaf4d68-6748-4dcf-8c88-e8d4891a72d6
+		summarizeBy: none
+		sourceColumn: codigo_centro
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_centro
+		dataType: string
+		lineageTag: ce0c19ee-3e00-4746-a93b-119cb54c4305
+		summarizeBy: none
+		sourceColumn: nombre_centro
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_centro
+		dataType: string
+		lineageTag: e996a112-0f52-4733-aa4e-32dd7bb46642
+		summarizeBy: none
+		sourceColumn: tipo_centro
+
+		annotation SummarizationSetBy = Automatic
+
+	column gerencia
+		dataType: string
+		lineageTag: ceb67323-d750-4fa6-ba01-8a83acb1a07f
+		summarizeBy: none
+		sourceColumn: gerencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column division
+		dataType: string
+		lineageTag: a377b79a-e893-43a6-a473-ea48dc1f2d80
+		summarizeBy: none
+		sourceColumn: division
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidad_negocio
+		dataType: string
+		lineageTag: 2b74b560-8945-4087-b4f9-21a0f706d3a9
+		summarizeBy: none
+		sourceColumn: unidad_negocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: c96d8f9c-c8b1-4528-9bda-1b799c6adbb1
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad
+		dataType: string
+		lineageTag: f62ab8f0-f105-4273-a792-b3131659b2d9
+		summarizeBy: none
+		sourceColumn: ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: d56459e9-0bb4-494c-a357-8158d2792788
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsable
+		dataType: string
+		lineageTag: ed7b145f-0dd3-4476-9ff3-26c93c5609a9
+		summarizeBy: none
+		sourceColumn: responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column centro_padre_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f0e3a547-8268-4d06-9228-94e433a07703
+		summarizeBy: none
+		sourceColumn: centro_padre_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_jerarquia
+		dataType: int64
+		formatString: 0
+		lineageTag: 34ca5e5d-2b7c-48bf-aa35-c74934a56918
+		summarizeBy: none
+		sourceColumn: nivel_jerarquia
+
+		annotation SummarizationSetBy = Automatic
+
+	column presupuesto_anual
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a23c94a-bd54-4eab-af2f-b76e4c55161c
+		summarizeBy: none
+		sourceColumn: presupuesto_anual
+
+		annotation SummarizationSetBy = Automatic
+
+	column activo
+		dataType: int64
+		formatString: 0
+		lineageTag: 3098a8b5-3f73-4d3a-b413-2358512710f2
+		summarizeBy: none
+		sourceColumn: activo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCentro = m
+		mode: import
+		queryGroup: Dimension
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\jorge\OneDrive\Escritorio\Dashboad Financiero\DimCentro.txt"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"id_centro", Int64.Type}, {"codigo_centro", type text}, {"nombre_centro", type text}, {"tipo_centro", type text}, {"gerencia", type text}, {"division", type text}, {"unidad_negocio", type text}, {"region", type text}, {"ciudad", type text}, {"pais", type text}, {"responsable", type text}, {"centro_padre_id", Int64.Type}, {"nivel_jerarquia", Int64.Type}, {"presupuesto_anual", Int64.Type}, {"activo", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

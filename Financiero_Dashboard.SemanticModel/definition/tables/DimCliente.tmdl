@@ -1,0 +1,166 @@
+table DimCliente
+	lineageTag: ec8c04c6-f9a8-4b73-907b-67a211dfaca0
+
+	column id_cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: 255534d7-8528-4767-b575-c82df1895a15
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_cliente
+		dataType: string
+		lineageTag: c01b2233-3de4-46a6-a987-d15c8a612b26
+		summarizeBy: none
+		sourceColumn: codigo_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column nit_nif
+		dataType: int64
+		formatString: 0
+		lineageTag: ccf374fc-e0d6-46ac-b4bf-43e8fbf5aa6d
+		summarizeBy: sum
+		sourceColumn: nit_nif
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_cliente
+		dataType: string
+		lineageTag: c1f30428-79f7-453c-b52c-7d65facd4eb6
+		summarizeBy: none
+		sourceColumn: nombre_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_corto
+		dataType: string
+		lineageTag: 1833e57b-4bde-4e70-a852-bee0f48bce2f
+		summarizeBy: none
+		sourceColumn: nombre_corto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 6ad4023f-708e-47f7-9cb8-de1da1537990
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column subsector
+		dataType: string
+		lineageTag: 995c9755-2735-4fec-943a-14fbaa84acda
+		summarizeBy: none
+		sourceColumn: subsector
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento
+		dataType: string
+		lineageTag: e198bbc5-0b94-4176-9b2e-06d2fa9fd17d
+		summarizeBy: none
+		sourceColumn: segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad
+		dataType: string
+		lineageTag: 4c093d7e-e27e-4413-9860-116a843f5484
+		summarizeBy: none
+		sourceColumn: ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 26902e9e-76d0-4743-87c9-fdad67881924
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais
+		dataType: string
+		lineageTag: 647cfa3a-2f1c-4ebb-9a64-6f4703986ed9
+		summarizeBy: none
+		sourceColumn: pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column ejecutivo_cuenta
+		dataType: string
+		lineageTag: b7a2737c-6032-481b-9943-2822909c448b
+		summarizeBy: none
+		sourceColumn: ejecutivo_cuenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column condicion_pago
+		dataType: string
+		lineageTag: 6956d373-5769-4599-aa1e-19a47a1df644
+		summarizeBy: none
+		sourceColumn: condicion_pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column limite_credito
+		dataType: int64
+		formatString: 0
+		lineageTag: 41db8e83-576e-4425-bf4e-d3291ced83c2
+		summarizeBy: sum
+		sourceColumn: limite_credito
+
+		annotation SummarizationSetBy = Automatic
+
+	column calificacion_riesgo
+		dataType: string
+		lineageTag: 37a7339b-cfde-4590-9c63-35ef96b12ddb
+		summarizeBy: none
+		sourceColumn: calificacion_riesgo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_primera_venta
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9df30073-b887-479a-8231-90c72e7d0982
+		summarizeBy: none
+		sourceColumn: fecha_primera_venta
+
+		variation Variación
+			isDefault
+			relationship: 74779f61-3788-42ae-9842-894bad16694b
+			defaultHierarchy: LocalDateTable_ff3ce7e3-bd48-4d36-a208-50ff9dc38b66.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column activo
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eb512b4-5d59-4795-abea-32b70aa44c02
+		summarizeBy: sum
+		sourceColumn: activo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCliente = m
+		mode: import
+		queryGroup: Dimension
+		source =
+				let
+				    Origen = Csv.Document(File.Contents("C:\Users\jorge\OneDrive\Escritorio\Dashboad Financiero\DimCliente.txt"),[Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"id_cliente", Int64.Type}, {"codigo_cliente", type text}, {"nit_nif", Int64.Type}, {"nombre_cliente", type text}, {"nombre_corto", type text}, {"sector", type text}, {"subsector", type text}, {"segmento", type text}, {"ciudad", type text}, {"region", type text}, {"pais", type text}, {"ejecutivo_cuenta", type text}, {"condicion_pago", type text}, {"limite_credito", Int64.Type}, {"calificacion_riesgo", type text}, {"fecha_primera_venta", type date}, {"activo", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

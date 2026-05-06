@@ -1,0 +1,76 @@
+table Calendario
+	lineageTag: bfa8a3c1-897d-43d5-a04e-f1583cbf976c
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5179b055-2160-4050-b29f-d14d12e3e4be
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variación
+			isDefault
+			relationship: 33fa7fe8-220d-4ea6-b763-0eec0df0ac7f
+			defaultHierarchy: LocalDateTable_640ac57c-5101-41e3-8820-39de64e05a0d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Día de la semana'
+		dataType: int64
+		formatString: 0
+		lineageTag: 48d83334-c15f-42ec-9092-bc3dbf1caae1
+		summarizeBy: sum
+		sourceColumn: Día de la semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del día'
+		dataType: string
+		lineageTag: ecb8cee3-256d-4d65-8861-b9e53128abb3
+		summarizeBy: none
+		sourceColumn: Nombre del día
+		sortByColumn: 'Día de la semana'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Festivo
+		dataType: string
+		lineageTag: 8689ba52-569c-4e71-aa3f-4b66d73c0133
+		summarizeBy: none
+		sourceColumn: Festivo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = m
+		mode: import
+		queryGroup: Hechos
+		source =
+				let
+				    Origen = FactFinanciero[fecha],
+				    FechaMin = #date(Date.Year(List.Min(Origen)), 01,01),
+				    FechaMax = #date(Date.Year(List.Max(Origen)),12,31),
+				    Personalizado1 = List.Dates(FechaMin, Duration.Days(FechaMax - FechaMin) + 1, #duration(1,0,0,0)),
+				    #"Convertida en tabla" = Table.FromList(Personalizado1, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Convertida en tabla",{{"Column1", type date}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Column1", "Date"}}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Columnas con nombre cambiado", {"Date"}, Festivos, {"Fecha"}, "Festivos", JoinKind.LeftOuter),
+				    #"Se expandió Festivos" = Table.ExpandTableColumn(#"Consultas combinadas", "Festivos", {"Festividad"}, {"Festividad"}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Se expandió Festivos", "Personalizado1", each if [Festividad] = null then 0 else 1),
+				    #"Día de la semana insertado" = Table.AddColumn(#"Columna condicional agregada", "Día de la semana", each Date.DayOfWeek([Date]), Int64.Type),
+				    #"Nombre del día insertado" = Table.AddColumn(#"Día de la semana insertado", "Nombre del día", each Date.DayOfWeekName([Date]), type text),
+				    #"Columna condicional agregada1" = Table.AddColumn(#"Nombre del día insertado", "Personalizado2", each if [Día de la semana] >= 5 then 1 else 0),
+				    #"Personalizada agregada" = Table.AddColumn(#"Columna condicional agregada1", "Personalizado3", each [Personalizado1] + [Personalizado2]),
+				    #"Columna condicional agregada2" = Table.AddColumn(#"Personalizada agregada", "Personalizado", each if [Personalizado3] = 0 then "No" else "Sí"),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columna condicional agregada2",{{"Personalizado", "Festivo"}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas con nombre cambiado1",{"Festividad", "Personalizado1", "Personalizado2", "Personalizado3"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

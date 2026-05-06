@@ -1,0 +1,4 @@
+id_escenario,codigo,nombre,tipo,descripcion,anio_aplicacion,mes_inicio,mes_fin,version,es_aprobado,es_base,orden_visualizacion,color_hex,responsable_carga,fecha_carga
+1,REAL,Real ejecutado 2024,Real,Resultados históricos auditados,2024,1,12,v1.0,1,1,1,#2458A8,Carolina Ruiz - Planeación,2024-01-10 08:00:00
+2,PRESUP,Presupuesto 2024,Presupuesto,Presupuesto aprobado Junta feb-2024,2024,1,12,v2.0,1,0,2,#E8A838,Carolina Ruiz - Planeación,2024-02-15 09:30:00
+3,FC-Q2,Forecast Q2 2024,Forecast,Proyección actualizada marzo 2024,2024,4,12,v1.0,0,0,3,#7E57C2,Jaime López - Finanzas,2024-03-20 14:00:00

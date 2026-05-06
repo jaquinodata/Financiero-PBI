@@ -1,0 +1,44 @@
+relationship 74779f61-3788-42ae-9842-894bad16694b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCliente.fecha_primera_venta
+	toColumn: LocalDateTable_ff3ce7e3-bd48-4d36-a208-50ff9dc38b66.Date
+
+relationship bef68540-faeb-4df5-9e19-3085ac1eb064
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEscenario.fecha_carga
+	toColumn: LocalDateTable_3ae26199-aed0-4781-9b4a-9f8532716032.Date
+
+relationship 78d385bb-c3ff-49f1-a867-4a3f718c6208
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimProducto.fecha_lanzamiento
+	toColumn: LocalDateTable_5c3bc4a4-b156-48b9-85a4-f2b33cf032c1.Date
+
+relationship AutoDetected_7e0f1b89-99ac-4143-be88-71d5e933b371
+	fromColumn: FactFinanciero.id_centro
+	toColumn: DimCentro.id_centro
+
+relationship AutoDetected_4b436e06-d677-45d3-bc60-2199907b0d31
+	fromColumn: FactFinanciero.id_cliente
+	toColumn: DimCliente.id_cliente
+
+relationship AutoDetected_1bab6edc-0222-456f-a91c-b8e24d0cd9a3
+	fromColumn: FactFinanciero.id_cuenta
+	toColumn: DimCuenta.id_cuenta
+
+relationship AutoDetected_dcb68536-8858-40b8-8735-9ca98371d209
+	fromColumn: FactFinanciero.id_escenario
+	toColumn: DimEscenario.id_escenario
+
+relationship AutoDetected_eff247e6-023c-4da9-aeb9-3b65302d1e1f
+	fromColumn: FactFinanciero.id_producto
+	toColumn: DimProducto.id_producto
+
+relationship 33fa7fe8-220d-4ea6-b763-0eec0df0ac7f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.Date
+	toColumn: LocalDateTable_640ac57c-5101-41e3-8820-39de64e05a0d.Date
+
+relationship 1542a0a7-2075-3945-2d57-148222cba693
+	fromColumn: FactFinanciero.fecha
+	toColumn: Calendario.Date
+
